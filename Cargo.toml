@@ -1,0 +1,27 @@
+[package]
+name = "openbenchmark"
+version = "0.1.0"
+edition = "2021"
+description = "CLI PC Benchmarking Software"
+authors = ["OpenBenchmark"]
+license = "MIT"
+
+[[bin]]
+name = "openbenchmark"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+sysinfo = "0.32"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = "0.4"
+log = "0.4"
+env_logger = "0.11"
+dirs = "5.0"
+open = "5.3"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
